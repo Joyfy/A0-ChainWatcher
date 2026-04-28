@@ -21,8 +21,8 @@ A lightweight, open-source Python CLI that monitors wallet balances, RPC health,
 
 ```bash
 # Clone
-git clone https://github.com/yourusername/chainwatch-sentinel.git
-cd chainwatch-sentinel
+git clone https://github.com/Joyfy/A0-ChainWatcher.git
+cd A0-ChainWatcher
 
 # Install
 pip install -e .
