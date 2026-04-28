@@ -25,16 +25,10 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "web3>=6.0.0",
-    "solana>=0.30.0",
-    "solders>=0.18.0",
     "requests>=2.31.0",
-    "python-telegram-bot>=20.0",
     "rich>=13.0.0",
     "pyyaml>=6.0",
     "click>=8.1.0",
-    "aiohttp>=3.8.0",
-    "asyncio-mqtt>=0.16.0",
 ]
 
 [project.optional-dependencies]
@@ -50,8 +44,8 @@ dev = [
 chainwatch = "chainwatch.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/chainwatch-sentinel"
-Issues = "https://github.com/yourusername/chainwatch-sentinel/issues"
+Homepage = "https://github.com/Joyfy/A0-ChainWatcher"
+Issues = "https://github.com/Joyfy/A0-ChainWatcher/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["chainwatch"]
@@ -62,4 +56,6 @@ target-version = ['py39']
 
 [tool.ruff]
 line-length = 100
+
+[tool.ruff.lint]
 select = ["E", "F", "I", "W"]
