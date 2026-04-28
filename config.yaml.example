@@ -1,0 +1,94 @@
+# Copy this to config.yaml and fill in your values
+
+telegram:
+  bot_token: ""
+  chat_id: ""
+  # Optional: thread_id for Telegram group topics
+  # message_thread_id: null
+
+# How often to poll (seconds)
+poll_interval: 30
+
+# Database path (SQLite)
+database: "chainwatch.db"
+
+# EVM-compatible chains
+chains:
+  ethereum:
+    name: "Ethereum"
+    rpc_url: "https://eth.llamarpc.com"
+    chain_id: 1
+    native_symbol: "ETH"
+    explorer_url: "https://etherscan.io/tx/"
+    gas_alert_threshold_gwei: 50
+    # If null, no gas alerts for this chain
+
+  polygon:
+    name: "Polygon"
+    rpc_url: "https://polygon.llamarpc.com"
+    chain_id: 137
+    native_symbol: "MATIC"
+    explorer_url: "https://polygonscan.com/tx/"
+    gas_alert_threshold_gwei: 200
+
+  bsc:
+    name: "BSC"
+    rpc_url: "https://bsc-dataseed.binance.org"
+    chain_id: 56
+    native_symbol: "BNB"
+    explorer_url: "https://bscscan.com/tx/"
+
+  arbitrum:
+    name: "Arbitrum"
+    rpc_url: "https://arb1.arbitrum.io/rpc"
+    chain_id: 42161
+    native_symbol: "ETH"
+    explorer_url: "https://arbiscan.io/tx/"
+    gas_alert_threshold_gwei: 0.5
+
+  # Add your custom chains:
+  # axon:
+  #   name: "Axon"
+  #   rpc_url: "https://mainnet-rpc.axonchain.ai"
+  #   chain_id: 8210
+  #   native_symbol: "AXON"
+  #   explorer_url: ""
+
+# Solana (optional — uncomment to enable)
+# solana:
+#   rpc_url: "https://api.mainnet-beta.solana.com"
+#   native_symbol: "SOL"
+#   explorer_url: "https://solscan.io/tx/"
+
+# Wallets to monitor
+wallets:
+  - address: "0x0000000000000000000000000000000000000000"
+    label: "Demo Wallet"
+    chains: ["ethereum", "polygon"]
+    alert_on_change: true
+    # Minimum change (in native token) to trigger alert
+    min_change_threshold: "0.0"
+
+# RPC health monitoring
+rpc_checks:
+  enabled: true
+  interval_seconds: 60
+  # Alert if RPC latency exceeds this (ms)
+  latency_threshold_ms: 5000
+  # Alert if block height is behind reference by this many blocks
+  block_drift_threshold: 10
+
+# Contract event watching
+events:
+  enabled: false
+  contracts:
+    - chain: "ethereum"
+      address: "0xContractAddress"
+      label: "NFT Contract"
+      # ERC20 Transfer event signature
+      event_signature: "Transfer(address,address,uint256)"
+      # Alert when value is above this (in wei), 0 = any
+      min_value: "0"
+      # Optional: only alert for specific from/to addresses
+      # filter_from: "0x..."
+      # filter_to: "0x..."
