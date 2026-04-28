@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chainwatch-sentinel"
+version = "0.1.0"
+description = "Multi-chain RPC & Wallet Sentinel with Telegram alerts"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "ChainWatch Contributors"}
+]
+keywords = ["blockchain", "ethereum", "solana", "rpc", "monitoring", "wallet", "sentinel"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "web3>=6.0.0",
+    "solana>=0.30.0",
+    "solders>=0.18.0",
+    "requests>=2.31.0",
+    "python-telegram-bot>=20.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "click>=8.1.0",
+    "aiohttp>=3.8.0",
+    "asyncio-mqtt>=0.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+]
+
+[project.scripts]
+chainwatch = "chainwatch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/chainwatch-sentinel"
+Issues = "https://github.com/yourusername/chainwatch-sentinel/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chainwatch"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "W"]
